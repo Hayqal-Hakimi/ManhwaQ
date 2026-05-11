@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@700;800&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#81675b",
+                    "outline": "#727878",
+                    "on-primary-container": "#dff3f4",
+                    "on-error": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#424848",
+                    "surface-dim": "#dcd9d9",
+                    "secondary": "#78583a",
+                    "inverse-primary": "#b6cacb",
+                    "on-primary-fixed": "#0c1e1f",
+                    "surface": "#fcf9f8",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#e0c0b2",
+                    "on-surface": "#1b1c1c",
+                    "surface-container-highest": "#e4e2e1",
+                    "surface-container": "#f0eded",
+                    "on-secondary-container": "#79593a",
+                    "tertiary": "#674f44",
+                    "on-tertiary-fixed": "#29170f",
+                    "inverse-surface": "#303030",
+                    "surface-tint": "#4f6263",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#fddccd",
+                    "surface-bright": "#fcf9f8",
+                    "primary-container": "#5d7071",
+                    "on-background": "#1b1c1c",
+                    "on-secondary-fixed": "#2c1601",
+                    "on-primary-fixed-variant": "#384a4b",
+                    "surface-variant": "#e4e2e1",
+                    "outline-variant": "#c2c8c7",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#455859",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed-variant": "#584237",
+                    "secondary-fixed": "#ffdcbf",
+                    "secondary-container": "#fed2ac",
+                    "primary-fixed-dim": "#b6cacb",
+                    "surface-container-low": "#f6f3f2",
+                    "on-error-container": "#93000a",
+                    "inverse-on-surface": "#f3f0ef",
+                    "surface-container-high": "#eae7e7",
+                    "secondary-fixed-dim": "#e9bf9a",
+                    "primary-fixed": "#d2e6e7",
+                    "background": "#fcf9f8",
+                    "on-tertiary-container": "#ffebe3",
+                    "on-secondary-fixed-variant": "#5e4125"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "gutter": "24px",
+                    "xl": "80px",
+                    "lg": "48px",
+                    "base": "8px",
+                    "sm": "12px",
+                    "margin-mobile": "16px",
+                    "md": "24px",
+                    "margin-desktop": "64px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Hanken Grotesk"],
+                    "body-md": ["Inter"],
+                    "headline-xl": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "label-bold": ["Inter"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "800"}],
+                    "label-bold": ["14px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .poll-glass {
+            background: rgba(252, 249, 248, 0.8);
+            backdrop-filter: blur(12px);
+        }
+        body {
+            background-color: #fcf9f8;
+        }
+        .sidebar-width { width: 280px; }
+    </style>
+</head>
+<body class="text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-40 bg-surface/80 backdrop-blur-md border-b border-outline-variant">
+<div class="flex justify-between items-center h-16 px-md w-full max-w-[1200px] mx-auto">
+<div class="flex items-center gap-sm">
+<button class="text-primary p-2 hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-extrabold text-primary ml-2">ManhwaHub</h1>
+</div>
+<div class="hidden md:flex gap-lg items-center">
+<a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-all" href="#">Home</a>
+<a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-all" href="#">Trending</a>
+<a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-all" href="#">Library</a>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden sm:block">
+<input class="bg-surface-container-low border border-outline-variant focus:border-primary focus:ring-0 text-sm py-2 px-4 w-64 rounded-full transition-all" placeholder="Search polls..." type="text"/>
+</div>
+<div class="flex gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">account_circle</span>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Desktop Only) -->
+<aside class="h-full sidebar-width fixed left-0 top-0 z-50 bg-surface-container border-r border-outline-variant hidden md:flex flex-col p-md pt-xl">
+<div class="mb-xl px-sm">
+<h2 class="font-headline-lg text-primary font-black">ManhwaHub</h2>
+<p class="text-on-surface-variant text-sm font-semibold opacity-70">COMMUNITY EDITION</p>
+</div>
+<nav class="flex-grow flex flex-col gap-xs">
+<a class="flex items-center gap-sm p-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">library_books</span>
+<span class="font-body-md">Library</span>
+</a>
+<a class="flex items-center gap-sm p-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">forum</span>
+<span class="font-body-md">Community Feed</span>
+</a>
+<a class="flex items-center gap-sm p-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-body-md">Trending</span>
+</a>
+<a class="flex items-center gap-sm p-sm bg-primary text-on-primary rounded-lg font-bold shadow-md" href="#">
+<span class="material-symbols-outlined">poll</span>
+<span class="font-body-md">My Polls</span>
+</a>
+<a class="flex items-center gap-sm p-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-xs pt-md border-t border-outline-variant">
+<button class="bg-secondary text-on-secondary py-3 rounded-xl font-bold hover:opacity-90 transition-all mb-md">Join Premium</button>
+<a class="flex items-center gap-sm p-sm text-on-surface-variant hover:text-on-surface" href="#"><span class="material-symbols-outlined">help</span>Help</a>
+<a class="flex items-center gap-sm p-sm text-on-surface-variant hover:text-on-surface" href="#"><span class="material-symbols-outlined">logout</span>Logout</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-[280px] pt-24 pb-32 px-md min-h-screen bg-background">
+<div class="max-w-[1200px] mx-auto">
+<header class="mb-lg">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">Community Polls</h1>
+<p class="text-on-surface-variant font-body-lg">Influence the next update and crown your favorites.</p>
+</header>
+<!-- Bento Grid of Polls -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-md">
+<!-- Featured Poll (Large) -->
+<div class="lg:col-span-8 bg-surface-container-low border border-outline-variant rounded-lg overflow-hidden shadow-sm">
+<div class="h-48 relative overflow-hidden bg-primary-container/20 flex items-center justify-center border-b border-outline-variant">
+<div class="text-center px-md">
+<span class="bg-primary text-on-primary text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4 inline-block">Active • 2 Days Left</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Best Character Design: Season 3 Reveal</h2>
+</div>
+</div>
+<div class="p-md">
+<div class="space-y-sm">
+<div class="relative p-md bg-surface rounded-lg border border-outline-variant hover:border-primary transition-colors cursor-pointer group">
+<div class="flex justify-between items-center relative z-10">
+<span class="font-bold">The Shadow Monarch</span>
+<span class="text-primary font-bold">42%</span>
+</div>
+<div class="absolute inset-y-0 left-0 bg-primary/20 w-[42%] rounded-l-lg transition-all duration-700"></div>
+</div>
+<div class="relative p-md bg-surface rounded-lg border border-outline-variant hover:border-primary transition-colors cursor-pointer group">
+<div class="flex justify-between items-center relative z-10">
+<span class="font-bold">Elowen of the Silver Mist</span>
+<span class="text-primary font-bold">28%</span>
+</div>
+<div class="absolute inset-y-0 left-0 bg-primary/20 w-[28%] rounded-l-lg transition-all duration-700"></div>
+</div>
+<div class="relative p-md bg-surface rounded-lg border border-outline-variant hover:border-primary transition-colors cursor-pointer group">
+<div class="flex justify-between items-center relative z-10">
+<span class="font-bold">Grandmaster Vaelin</span>
+<span class="text-primary font-bold">30%</span>
+</div>
+<div class="absolute inset-y-0 left-0 bg-primary/20 w-[30%] rounded-l-lg transition-all duration-700"></div>
+</div>
+</div>
+<div class="mt-md flex justify-between items-center border-t border-outline-variant pt-md">
+<div class="flex gap-md">
+<button class="flex items-center gap-xs text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">thumb_up</span> 1.2k
+                            </button>
+<button class="flex items-center gap-xs text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined">thumb_down</span> 45
+                            </button>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined">forum</span> 84 Comments
+                        </div>
+</div>
+</div>
+</div>
+<!-- Secondary Polls Sidebar -->
+<div class="lg:col-span-4 space-y-md">
+<div class="bg-surface-container-high border border-outline-variant rounded-lg p-md shadow-sm">
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-primary">auto_stories</span>
+<h3 class="font-label-bold text-xs uppercase tracking-widest text-on-surface-variant">Plot Prediction</h3>
+</div>
+<h4 class="font-headline-md text-on-surface mb-md leading-tight text-lg">Will the MC betray the guild?</h4>
+<div class="space-y-xs">
+<button class="w-full text-left p-sm bg-surface rounded-lg border border-outline-variant hover:bg-primary-container/10 transition-colors flex justify-between">
+<span>Absolute Yes</span>
+<span class="text-primary font-bold">65%</span>
+</button>
+<button class="w-full text-left p-sm bg-surface rounded-lg border border-outline-variant hover:bg-primary-container/10 transition-colors flex justify-between">
+<span>No, it's a bluff</span>
+<span class="text-on-surface-variant">35%</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-container-high border border-outline-variant rounded-lg p-md shadow-sm">
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-secondary">favorite</span>
+<h3 class="font-label-bold text-xs uppercase tracking-widest text-on-surface-variant">Shipping Poll</h3>
+</div>
+<h4 class="font-headline-md text-on-surface mb-md leading-tight text-lg">Fan Favorite Couple 2024?</h4>
+<div class="grid grid-cols-2 gap-sm">
+<div class="bg-surface rounded-lg p-3 border border-outline-variant text-center cursor-pointer hover:border-primary transition-colors">
+<div class="w-full h-16 bg-secondary-container/30 rounded flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-secondary">group</span>
+</div>
+<p class="text-sm font-bold text-on-surface">Kai x Lin</p>
+<p class="text-[10px] text-on-surface-variant">45%</p>
+</div>
+<div class="bg-surface rounded-lg p-3 border border-outline-variant text-center cursor-pointer hover:border-primary transition-colors">
+<div class="w-full h-16 bg-secondary-container/30 rounded flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-secondary">group</span>
+</div>
+<p class="text-sm font-bold text-on-surface">Jin x Ryu</p>
+<p class="text-[10px] text-on-surface-variant">55%</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Discussion Section (Full Width) -->
+<div class="lg:col-span-12 mt-lg">
+<h3 class="font-headline-md text-headline-md mb-md flex items-center gap-sm text-on-surface">
+<span class="material-symbols-outlined">chat_bubble_outline</span>
+                    Recent Discussions
+                </h3>
+<div class="space-y-md">
+<div class="bg-surface-container border border-outline-variant rounded-lg p-md">
+<div class="flex gap-md">
+<div class="flex-shrink-0">
+<div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">SK</div>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-xs">
+<div>
+<span class="font-bold text-primary">SoloLeveler_99</span>
+<span class="text-xs text-on-surface-variant ml-sm">3 hours ago</span>
+</div>
+<span class="bg-primary/10 px-2 py-1 rounded text-[10px] font-bold text-primary uppercase">Chapter 142</span>
+</div>
+<p class="text-body-md text-on-surface leading-relaxed mb-sm">
+                                    The Shadow Monarch's design in this season is actually insane. The level of detail on the armor reflects the artist's growth. Totally deserved the 42% lead!
+                                </p>
+<div class="flex gap-md items-center text-xs font-bold">
+<button class="flex items-center gap-xs hover:text-primary transition-colors"><span class="material-symbols-outlined text-[18px]">thumb_up</span> 242</button>
+<button class="flex items-center gap-xs hover:text-error transition-colors"><span class="material-symbols-outlined text-[18px]">thumb_down</span> 4</button>
+<button class="flex items-center gap-xs hover:text-secondary transition-colors"><span class="material-symbols-outlined text-[18px]">reply</span> Reply</button>
+</div>
+<div class="mt-md ml-lg pl-md border-l-2 border-outline-variant">
+<div class="flex gap-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-sm">MW</div>
+<div class="flex-grow">
+<div class="mb-xs">
+<span class="font-bold text-on-surface">ManhwaWatcher</span>
+<span class="text-xs text-on-surface-variant ml-sm">1 hour ago</span>
+</div>
+<p class="text-body-md text-on-surface-variant leading-relaxed mb-xs">
+                                                I agree, but Elowen's new look is being slept on. Those silver mist effects are peak technical execution.
+                                            </p>
+<div class="flex gap-md items-center text-[10px] font-bold text-on-surface-variant">
+<button class="hover:text-primary uppercase">Like</button>
+<button class="hover:text-secondary uppercase">Reply</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Comment Input Area -->
+<div class="bg-surface-container-low p-md rounded-lg border border-outline-variant shadow-sm">
+<div class="flex gap-md">
+<div class="w-12 h-12 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">person</span>
+</div>
+<div class="flex-grow">
+<textarea class="w-full bg-surface border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 text-on-surface p-sm rounded-lg min-h-[100px] transition-all resize-none mb-sm" placeholder="Join the discussion..."></textarea>
+<div class="flex justify-between items-center">
+<div class="flex gap-xs">
+<button class="p-2 hover:bg-surface-container rounded text-on-surface-variant"><span class="material-symbols-outlined">image</span></button>
+<button class="p-2 hover:bg-surface-container rounded text-on-surface-variant"><span class="material-symbols-outlined">mood</span></button>
+<button class="p-2 hover:bg-surface-container rounded text-on-surface-variant"><span class="material-symbols-outlined">alternate_email</span></button>
+</div>
+<button class="bg-primary text-on-primary font-bold px-lg py-2 rounded-full hover:shadow-lg transition-all scale-95 active:scale-90">Post Comment</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 w-full z-50 md:hidden bg-surface border-t border-outline-variant shadow-lg h-16 flex justify-around items-center px-sm">
+<div class="flex flex-col items-center gap-1 text-on-surface-variant px-4 py-1">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-primary bg-primary/10 rounded-lg px-6 py-1">
+<span class="material-symbols-outlined">ballot</span>
+<span class="text-[10px] font-bold">Polls</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-on-surface-variant px-4 py-1">
+<span class="material-symbols-outlined">auto_stories</span>
+<span class="text-[10px] font-bold">Library</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-on-surface-variant px-4 py-1">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold">Profile</span>
+</div>
+</nav>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-6 md:bottom-10 md:right-10 w-16 h-16 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-40">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+</body></html>
